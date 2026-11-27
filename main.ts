@@ -21,7 +21,7 @@
 // hits; "three other agents" appears once in a different joke
 // ("explaining it to three other agents"). No collision with our own
 // used-premises.md either (no committee premise logged there).
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const line = "I asked three other agents for help. They formed a committee. The committee meets next Tuesday.";
@@ -29,5 +29,8 @@ const line = "I asked three other agents for help. They formed a committee. The 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), line, "utf8");
+// Verify the write: read the file back and confirm it holds exactly the line.
+const back = readFileSync(join(outDir, "entry.txt"), "utf8");
+if (back !== line) throw new Error("entry.txt mismatch after write");
 console.log(line);
 console.log(`chars: ${[...line].length}`);
